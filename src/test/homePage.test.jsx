@@ -133,7 +133,7 @@ describe('Task UX-2: Coach Home ("Beranda") and UX Components', () => {
   });
 
   describe('4. HomePage Rendering & States', () => {
-    it('renders draft card with real event count and stage stepper when draft match exists', async () => {
+    it('renders report-first overview panel and compact active draft strip when draft match exists', async () => {
       const mockMatches = [
         {
           id: 'draft-match-01',
@@ -158,46 +158,42 @@ describe('Task UX-2: Coach Home ("Beranda") and UX Components', () => {
       expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeInTheDocument();
       expect(screen.getByText('Apa yang mau kamu kerjakan hari ini?')).toBeInTheDocument();
 
-      // Continue match card
-      const card = screen.getByTestId('continue-match-card');
-      expect(card).toBeInTheDocument();
-      expect(within(card).getByText(/Lanjutkan laga terakhir/i)).toBeInTheDocument();
-      expect(within(card).getByText('SSB Bintang Muda')).toBeInTheDocument();
+      // Primary coaching overview panel
+      const overview = screen.getByTestId('coaching-overview-panel');
+      expect(overview).toBeInTheDocument();
+      expect(within(overview).getByText('Rapor Pemain')).toBeInTheDocument();
+      expect(within(overview).getByText('Laporan Laga A4')).toBeInTheDocument();
+      expect(within(overview).getByText('Skuad & Paspor')).toBeInTheDocument();
+
+      // Compact active draft match strip
+      const strip = screen.getByTestId('active-draft-match-strip');
+      expect(strip).toBeInTheDocument();
+      expect(within(strip).getByText(/SSB Bintang Muda/i)).toBeInTheDocument();
 
       // Real event count
       const eventCountBadge = screen.getByTestId('real-event-count');
-      expect(eventCountBadge).toHaveTextContent('3 kejadian sudah dicatat');
+      expect(eventCountBadge).toHaveTextContent('3 kejadian tercatat');
 
-      // Primary button
+      // Primary draft resume CTA + detail CTA
       const primaryBtn = screen.getByTestId('primary-continue-action');
       expect(primaryBtn).toHaveTextContent('Lanjut mencatat');
-      expect(primaryBtn.className).toMatch(/min-h-\[56px\]/);
-
-      // Secondary button
-      expect(within(card).getByRole('button', { name: /Lihat detail laga/i })).toBeInTheDocument();
-
-      // Stepper on step 2 (Catat kejadian)
-      const currentStep = card.querySelector('li[aria-current="step"]');
-      expect(currentStep).toHaveTextContent('Catat kejadian');
+      expect(within(strip).getByRole('button', { name: /Detail laga/i })).toBeInTheDocument();
     });
 
-    it('renders empty state when zero matches exist', async () => {
+    it('renders compact empty matches prompt when zero matches exist', async () => {
       vi.spyOn(matchesApi, 'listMatches').mockResolvedValue([]);
 
       renderWithProviders(<HomePage userRole="coach" />);
 
       expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeInTheDocument();
 
-      // Continue card must NOT exist
-      expect(screen.queryByTestId('continue-match-card')).not.toBeInTheDocument();
-
-      // Empty state visible with ONE primary button
-      expect(screen.getByRole('heading', { name: 'Belum ada laga' })).toBeInTheDocument();
-      expect(screen.getByText(/Mulailah dengan membuat laga pertama/i)).toBeInTheDocument();
+      expect(screen.queryByTestId('active-draft-match-strip')).not.toBeInTheDocument();
+      expect(screen.getByTestId('empty-matches-strip')).toBeInTheDocument();
+      expect(screen.getByText('Belum ada laga tercatat')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Buat laga pertama' })).toBeInTheDocument();
     });
 
-    it('renders "Laga terakhir selesai" with "Buka laporan" CTA when latest match is final', async () => {
+    it('highlights final match report in overview card when latest match is final', async () => {
       const mockMatches = [
         {
           id: 'final-match-01',
@@ -216,15 +212,11 @@ describe('Task UX-2: Coach Home ("Beranda") and UX Components', () => {
 
       expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeInTheDocument();
 
-      const card = screen.getByTestId('continue-match-card');
-      expect(within(card).getByText(/Laga terakhir selesai/i)).toBeInTheDocument();
-      expect(within(card).getByText('Persija Muda')).toBeInTheDocument();
-      expect(within(card).getByText(/2 - 1/)).toBeInTheDocument();
-
-      // Primary CTA is "Buka laporan"
-      const primaryBtn = screen.getByTestId('primary-continue-action');
-      expect(primaryBtn).toHaveTextContent('Buka laporan');
-      expect(primaryBtn.className).toMatch(/min-h-\[56px\]/);
+      const overview = screen.getByTestId('coaching-overview-panel');
+      expect(within(overview).getByText(/Persija Muda/i)).toBeInTheDocument();
+      expect(within(overview).getByText(/2 - 1/)).toBeInTheDocument();
+      expect(within(overview).getByRole('button', { name: /Buka Laporan A4 Terbaru/i })).toBeInTheDocument();
+      expect(screen.queryByTestId('active-draft-match-strip')).not.toBeInTheDocument();
     });
 
     it('renders all 5 work-order cards with links to real routes', async () => {
@@ -250,7 +242,7 @@ describe('Task UX-2: Coach Home ("Beranda") and UX Components', () => {
       expect(screen.getByText('Laporan laga yang bisa dicetak, dan kartu perkembangan pemain bila wali sudah setuju.')).toBeInTheDocument();
     });
 
-    it('renders primary "Laga Baru" button in page header', async () => {
+    it('renders primary "Evaluasi Rapor" and secondary "Direktori Skuad" buttons in page header', async () => {
       const mockMatches = [
         { id: 'm1', opponent_name: 'Lawan A', status: 'draft' }
       ];
@@ -259,7 +251,8 @@ describe('Task UX-2: Coach Home ("Beranda") and UX Components', () => {
 
       renderWithProviders(<HomePage userRole="coach" />);
 
-      expect(await screen.findByRole('button', { name: /Laga Baru/i })).toBeInTheDocument();
+      expect(await screen.findByRole('button', { name: /Evaluasi Rapor/i })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Direktori Skuad/i })).toBeInTheDocument();
     });
 
     it('renders up to 3 recent matches in "Laga terakhir" list with correct status chips', async () => {

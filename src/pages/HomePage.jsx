@@ -9,13 +9,11 @@ import {
   Calendar,
   Clock,
   ChevronRight,
-  Trophy,
+  ClipboardEdit,
   ArrowRight
 } from 'lucide-react';
 import { usePlayers } from '../hooks/usePlayers';
 import { listMatches, listEvents, formatMatchError } from '../lib/matches';
-import StageStepper from '../components/ux/StageStepper';
-import EmptyState from '../components/ux/EmptyState';
 import WelcomeTour from '../components/ux/WelcomeTour';
 import CreateMatchDialog from '../components/matches/CreateMatchDialog';
 import Button from '../components/ui/Button';
@@ -126,9 +124,26 @@ export default function HomePage({
     return sortedMatches.find((m) => m.status === 'final') || null;
   }, [sortedMatches]);
 
-  // If there's a draft match, feature it; otherwise if there are matches, feature the latest
-  const featuredMatch = latestDraftMatch || sortedMatches[0] || null;
-  const isDraftFeatured = featuredMatch?.status === 'draft';
+  // Derived squad & report readiness metrics
+  const totalPlayersCount = players?.length || 0;
+  const publishedPlayersCount = useMemo(
+    () => (players || []).filter((p) => p.personal_info?.evaluation_status === 'ready').length,
+    [players]
+  );
+  const pendingPlayersCount = Math.max(0, totalPlayersCount - publishedPlayersCount);
+  const nextPendingPlayer = useMemo(
+    () => (players || []).find((p) => p.personal_info?.evaluation_status !== 'ready') || (players || [])[0] || null,
+    [players]
+  );
+
+  const finalMatchesCount = useMemo(
+    () => sortedMatches.filter((m) => m.status === 'final').length,
+    [sortedMatches]
+  );
+  const draftMatchesCount = useMemo(
+    () => sortedMatches.filter((m) => m.status === 'draft').length,
+    [sortedMatches]
+  );
 
   // Recent 3 matches
   const recentMatches = useMemo(() => {
@@ -139,6 +154,14 @@ export default function HomePage({
     fetchMatches();
     if (newMatch?.id) {
       navigate(`/pencatatan/${newMatch.id}`);
+    }
+  };
+
+  const handleOpenEvaluation = () => {
+    if (nextPendingPlayer?.player_id) {
+      navigate(`/penilaian/${nextPendingPlayer.player_id}`);
+    } else {
+      navigate('/penilaian');
     }
   };
 
@@ -153,21 +176,21 @@ export default function HomePage({
             <Button
               variant="secondary"
               size="sm"
-              icon={<Trophy className="w-4 h-4 text-brand" />}
-              onClick={() => navigate('/laga')}
+              icon={<Users className="w-4 h-4 text-brand" />}
+              onClick={() => navigate('/skuad')}
               className="min-h-[44px]"
             >
-              Semua Laga
+              Direktori Skuad
             </Button>
             <Button
               variant="brand"
               size="sm"
-              icon={<Plus className="w-4 h-4" />}
-              onClick={() => setIsCreateOpen(true)}
+              icon={<ClipboardEdit className="w-4 h-4" />}
+              onClick={handleOpenEvaluation}
               className="min-h-[44px]"
-              data-tour="new-match"
+              data-testid="primary-header-eval"
             >
-              Laga Baru
+              Evaluasi Rapor
             </Button>
           </>
         }
@@ -180,208 +203,199 @@ export default function HomePage({
       {/* First-Run Welcome Tour Banner & CoachMark */}
       <WelcomeTour forceStart={startTour} />
 
-      {/* Primary Section: Active Task Card or Empty State */}
-      {loading ? (
-        <div className="p-8 border border-line rounded-panel bg-panel text-center">
-          <p className="text-sm text-2">Memuat ringkasan...</p>
+      {/* Primary Section: Ringkasan Rapor & Laporan Pembinaan */}
+      <section
+        aria-label="Ringkasan rapor dan laporan pembinaan"
+        data-testid="coaching-overview-panel"
+        className="space-y-3"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-semibold text-1">Status Rapor &amp; Laporan Pembinaan</h2>
+          <span className="text-sm text-2">Fokus utama pembinaan atlet dan pelaporan resmi akademi</span>
         </div>
-      ) : matches.length === 0 ? (
-        <EmptyState
-          title="Belum ada laga"
-          description="Mulailah dengan membuat laga pertama. Kamu hanya perlu nama lawan dan tanggal. Ukuran lapangan sudah terisi otomatis, bisa kamu ubah."
-          actionLabel="Buat laga pertama"
-          onAction={() => setIsCreateOpen(true)}
-        />
-      ) : (
-        <div
-          data-testid="continue-match-card"
-          className="p-5 sm:p-6 rounded-panel border border-line bg-panel shadow-xs flex flex-col justify-between space-y-5"
-        >
-            <div className="space-y-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <span className="text-sm font-semibold tracking-wider uppercase text-brand">
-                    {isDraftFeatured ? 'Lanjutkan laga terakhir' : 'Laga terakhir selesai'}
-                  </span>
-                  <h2 className="text-xl font-bold text-1">
-                    {featuredMatch.opponent_name}
-                  </h2>
-                  <div className="flex flex-wrap items-center gap-2 text-sm text-2">
-                    <span className="inline-flex items-center gap-1 tabular-nums">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {featuredMatch.match_date || '-'}
-                    </span>
-                    <span>•</span>
-                    <span className="tabular-nums">{featuredMatch.format || '11v11'}</span>
-                    {featuredMatch.competition && (
-                      <>
-                        <span>•</span>
-                        <span>{featuredMatch.competition}</span>
-                      </>
-                    )}
-                  </div>
-                </div>
 
-                <Badge
-                  variant={isDraftFeatured ? 'warning' : 'brand'}
-                  size="md"
-                >
-                  {isDraftFeatured ? 'Draf' : 'Final'}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          {/* 1. Rapor Pemain */}
+          <div className="p-5 rounded-panel border border-brand/30 bg-panel shadow-xs flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-semibold text-2">Rapor Pemain</span>
+                <Badge variant={pendingPlayersCount > 0 ? 'warning' : 'brand'} size="sm">
+                  {pendingPlayersCount > 0 ? `${pendingPlayersCount} Draf` : 'Lengkap'}
                 </Badge>
               </div>
-
-              {/* Real event count or score info */}
-              <div className="p-3 rounded-control bg-raised border border-line flex items-center justify-between gap-3 text-sm">
-                {isDraftFeatured ? (
-                  <>
-                    <span className="text-2 flex items-center gap-1.5">
-                      <Clock className="w-4 h-4 text-brand" />
-                      Catatan terkini:
-                    </span>
-                    <span className="font-bold text-1" data-testid="real-event-count">
-                      {draftEventsCount} kejadian sudah dicatat
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="text-2">Skor akhir:</span>
-                    <span className="tabular-nums font-bold text-1 text-base">
-                      {featuredMatch.own_score != null
-                        ? `${featuredMatch.own_score} - ${featuredMatch.opponent_score}`
-                        : 'Selesai'}
-                    </span>
-                  </>
-                )}
+              <div className="text-2xl font-bold tabular-nums text-1">
+                {publishedPlayersCount} <span className="text-base font-normal text-2">/ {totalPlayersCount} terbit</span>
               </div>
-
-              {/* Stepper showing order of work */}
-              <div className="pt-1">
-                <StageStepper
-                  currentStep={isDraftFeatured ? 2 : 4}
-                />
-              </div>
+              <p className="text-sm text-2 leading-snug">
+                {pendingPlayersCount > 0
+                  ? `${pendingPlayersCount} atlet menunggu evaluasi bulanan sebelum rapor diterbitkan.`
+                  : 'Seluruh rapor bulanan atlet di skuad sudah diterbitkan.'}
+              </p>
             </div>
+            <Button
+              type="button"
+              variant="primary"
+              size="md"
+              icon={<ClipboardEdit className="w-4 h-4" />}
+              onClick={handleOpenEvaluation}
+              className="w-full min-h-[44px] justify-center"
+            >
+              {pendingPlayersCount > 0 ? 'Lanjutkan Evaluasi' : 'Tinjau Evaluasi'}
+            </Button>
+          </div>
 
-            {/* Action Buttons: 1 Primary + Secondary */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              {isDraftFeatured ? (
-                <Button
-                  variant="primary"
-                  size="lg"
-                  icon={<Play className="w-5 h-5 fill-current" />}
-                  onClick={() => navigate(`/pencatatan/${featuredMatch.id}`)}
-                  className="flex-1 min-h-[56px] text-lg font-bold"
-                  data-testid="primary-continue-action"
-                  data-tour="record-events"
-                >
-                  Lanjut mencatat
-                </Button>
-              ) : (
-                <Button
-                  variant="primary"
-                  size="lg"
-                  icon={<FileText className="w-5 h-5" />}
-                  onClick={() => navigate(`/laga/${featuredMatch.id}/laporan`)}
-                  className="flex-1 min-h-[56px] text-lg font-bold"
-                  data-testid="primary-continue-action"
-                  data-tour="match-report"
-                >
-                  Buka laporan
-                </Button>
-              )}
-
-              <Button
-                variant="secondary"
-                size="md"
-                onClick={() => navigate(`/laga/${featuredMatch.id}`)}
-                className="min-h-[44px] sm:min-h-[56px]"
-              >
-                Lihat detail laga
-              </Button>
-            </div>
-        </div>
-      )}
-
-      {/* Quick-Start 3 Langkah Utama */}
-      <section aria-label="Mulai cepat 3 langkah" data-testid="quick-start-steps" className="space-y-3">
-        <div className="flex items-center justify-between gap-2 flex-wrap">
-          <h2 className="text-base font-semibold text-1">Mulai Cepat dalam 3 Langkah</h2>
-          <span className="text-sm text-2">Alur utama dari data skuad hingga cetak laporan</span>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <button
-            type="button"
-            onClick={() => navigate('/skuad')}
-            className="p-4 rounded-panel border border-line bg-panel hover:border-brand/50 hover:bg-raised/40 transition-colors duration-150 flex flex-col justify-between gap-3 text-left min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-          >
+          {/* 2. Laporan Laga A4 */}
+          <div className="p-5 rounded-panel border border-line bg-panel shadow-xs flex flex-col justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-sm font-semibold text-brand">01</span>
-                <Users className="w-4 h-4 text-brand shrink-0" />
+                <span className="text-sm font-semibold text-2">Laporan Laga A4</span>
+                <Badge variant={finalMatchesCount > 0 ? 'brand' : 'neutral'} size="sm">
+                  {finalMatchesCount > 0 ? 'Siap cetak' : 'Belum ada'}
+                </Badge>
               </div>
-              <div>
-                <h3 className="text-sm font-semibold text-1">Kelola Skuad &amp; Tim</h3>
-                <p className="text-sm text-2 mt-1 leading-snug">
-                  Tambah pemain baru, perbarui posisi, atau buka rapor individu.
-                </p>
+              <div className="text-2xl font-bold tabular-nums text-1">
+                {finalMatchesCount} <span className="text-base font-normal text-2">laporan final</span>
               </div>
+              <p className="text-sm text-2 leading-snug">
+                {latestFinalMatch
+                  ? `Terbaru: vs ${latestFinalMatch.opponent_name} · Skor ${latestFinalMatch.own_score ?? '-'} - ${latestFinalMatch.opponent_score ?? '-'}`
+                  : 'Selesaikan pencatatan laga untuk menerbitkan dokumen laporan A4.'}
+              </p>
             </div>
-            <span className="text-sm font-medium text-brand inline-flex items-center gap-1">
-              Buka direktori skuad <ChevronRight className="w-3.5 h-3.5" />
-            </span>
-          </button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="md"
+              icon={<FileText className="w-4 h-4 text-brand" />}
+              onClick={() => {
+                if (latestFinalMatch?.id) {
+                  navigate(`/laga/${latestFinalMatch.id}/laporan`);
+                } else {
+                  navigate('/laga');
+                }
+              }}
+              className="w-full min-h-[44px] justify-center"
+              data-tour="match-report"
+            >
+              {latestFinalMatch ? 'Buka Laporan A4 Terbaru' : 'Buka Daftar Laga'}
+            </Button>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => navigate('/laga')}
-            className="p-4 rounded-panel border border-line bg-panel hover:border-brand/50 hover:bg-raised/40 transition-colors duration-150 flex flex-col justify-between gap-3 text-left min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-          >
+          {/* 3. Skuad & Paspor Atlet */}
+          <div className="p-5 rounded-panel border border-line bg-panel shadow-xs flex flex-col justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-sm font-semibold text-brand">02</span>
-                <Trophy className="w-4 h-4 text-brand shrink-0" />
+                <span className="text-sm font-semibold text-2">Skuad &amp; Paspor</span>
+                <Badge variant="neutral" size="sm">Aktif</Badge>
               </div>
-              <div>
-                <h3 className="text-sm font-semibold text-1">Catat atau Analisis Laga</h3>
-                <p className="text-sm text-2 mt-1 leading-snug">
-                  Lakukan pencatatan langsung atau analisis video pertandingan otomatis.
-                </p>
+              <div className="text-2xl font-bold tabular-nums text-1">
+                {totalPlayersCount} <span className="text-base font-normal text-2">atlet terdaftar</span>
               </div>
+              <p className="text-sm text-2 leading-snug">
+                Kelola rotasi posisi pemain, paspor perkembangan, dan kartu siap bagikan untuk wali.
+              </p>
             </div>
-            <span className="text-sm font-medium text-brand inline-flex items-center gap-1">
-              Buka daftar laga <ChevronRight className="w-3.5 h-3.5" />
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (featuredMatch?.id) {
-                navigate(`/laga/${featuredMatch.id}/laporan`);
-              } else {
-                navigate('/penilaian');
-              }
-            }}
-            className="p-4 rounded-panel border border-line bg-panel hover:border-brand/50 hover:bg-raised/40 transition-colors duration-150 flex flex-col justify-between gap-3 text-left min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-          >
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-sm font-semibold text-brand">03</span>
-                <FileText className="w-4 h-4 text-brand shrink-0" />
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-1">Terbitkan Rapor &amp; Cetak A4</h3>
-                <p className="text-sm text-2 mt-1 leading-snug">
-                  Tinjau dokumen laporan laga resmi siap cetak atau isi evaluasi atlet.
-                </p>
-              </div>
-            </div>
-            <span className="text-sm font-medium text-brand inline-flex items-center gap-1">
-              {featuredMatch?.id ? 'Buka laporan A4 terbaru' : 'Buka evaluasi atlet'} <ChevronRight className="w-3.5 h-3.5" />
-            </span>
-          </button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="md"
+              icon={<Users className="w-4 h-4 text-brand" />}
+              onClick={() => navigate('/skuad')}
+              className="w-full min-h-[44px] justify-center"
+            >
+              Kelola Skuad
+            </Button>
+          </div>
         </div>
       </section>
+
+      {/* Secondary Compact Strip: Active Draft Match or First Match Prompt */}
+      {loading ? (
+        <div className="p-4 border border-line rounded-panel bg-panel text-center">
+          <p className="text-sm text-2">Memuat status laga...</p>
+        </div>
+      ) : matches.length === 0 ? (
+        <div
+          data-testid="empty-matches-strip"
+          className="p-4 rounded-panel border border-line bg-panel flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <div className="space-y-0.5 min-w-0">
+            <h3 className="text-sm font-semibold text-1">Belum ada laga tercatat</h3>
+            <p className="text-sm text-2">
+              Gunakan modul Laga sebagai alat bantu analisis pertandingan lawan untuk melengkapi laporan pembinaan.
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            icon={<Plus className="w-4 h-4" />}
+            onClick={() => setIsCreateOpen(true)}
+            className="min-h-[44px] whitespace-nowrap shrink-0"
+            data-tour="new-match"
+          >
+            Buat laga pertama
+          </Button>
+        </div>
+      ) : latestDraftMatch ? (
+        <div
+          data-testid="active-draft-match-strip"
+          className="p-4 rounded-panel border border-line bg-panel flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="warning" size="sm">Draf laga berjalan</Badge>
+              <span className="text-sm font-semibold text-1 truncate">
+                vs {latestDraftMatch.opponent_name}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-sm text-2 tabular-nums">
+              <span className="inline-flex items-center gap-1">
+                <Calendar className="w-3.5 h-3.5" />
+                {latestDraftMatch.match_date || '-'}
+              </span>
+              <span>•</span>
+              <span>{latestDraftMatch.format || '11v11'}</span>
+              <span>•</span>
+              <span className="inline-flex items-center gap-1 text-1 font-medium" data-testid="real-event-count">
+                <Clock className="w-3.5 h-3.5 text-brand" />
+                {draftEventsCount} kejadian tercatat
+              </span>
+              {draftMatchesCount > 1 && (
+                <>
+                  <span>•</span>
+                  <span>+{draftMatchesCount - 1} draf lainnya</span>
+                </>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Button
+              type="button"
+              variant="brand"
+              size="sm"
+              icon={<Play className="w-4 h-4 fill-current" />}
+              onClick={() => navigate(`/pencatatan/${latestDraftMatch.id}`)}
+              className="min-h-[44px] whitespace-nowrap"
+              data-testid="primary-continue-action"
+              data-tour="record-events"
+            >
+              Lanjut mencatat
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => navigate(`/laga/${latestDraftMatch.id}`)}
+              className="min-h-[44px] whitespace-nowrap"
+            >
+              Detail laga
+            </Button>
+          </div>
+        </div>
+      ) : null}
 
       {/* Work-Order Cards (dilipat agar Beranda bersih bagi pelatih yang sudah terbiasa) */}
       <details
@@ -541,7 +555,7 @@ export default function HomePage({
               onClick={() => navigate('/laga')}
               className="text-sm font-medium text-brand hover:underline min-h-[44px] inline-flex items-center gap-1 select-none"
             >
-              Lihat semua ({matches.length}) <ArrowRight className="w-3.5 h-3.5" />
+              Lihat semua · {matches.length} <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
