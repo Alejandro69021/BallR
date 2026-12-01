@@ -6,24 +6,25 @@ export default function FeatureGrid() {
 
   return (
     <section id="fitur-pendukung" className="py-12 sm:py-16 md:py-20 bg-chalk text-ink border-b border-line">
-      <div className="max-w-[1160px] mx-auto w-full px-4 sm:px-6">
-        {/* Section Heading */}
-        <div className="max-w-2xl mb-8 sm:mb-12">
+      <div className="max-w-[1160px] mx-auto w-full px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Asymmetric Sticky Section Heading */}
+        <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-3">
+          <div className="w-10 h-1 bg-pitch" aria-hidden="true" />
           <h2 className="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-ink leading-tight">
             {copy.heading}
           </h2>
         </div>
 
-        {/* 6 Supporting Feature Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Ruled Editorial Feature Index (tanpa grid 6 kartu generik) */}
+        <div className="lg:col-span-8 border-t-2 border-ink divide-y divide-line">
           {copy.cards.map((card, index) => (
             <div
               key={card.title}
-              className="bg-panel border-2 border-line rounded-panel p-6 flex flex-col justify-between hover:border-pitch/50 transition-colors shadow-xs"
+              className="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
             >
-              <div>
+              <div className="sm:col-span-5 flex items-baseline gap-3">
                 <span
-                  className="font-display font-extrabold text-xl sm:text-2xl text-pitch/25 select-none block mb-2"
+                  className="font-mono text-sm font-bold text-pitch/60 shrink-0 tabular-nums"
                   aria-hidden="true"
                 >
                   0{index + 1}
@@ -31,10 +32,10 @@ export default function FeatureGrid() {
                 <h3 className="font-display font-bold text-xl sm:text-2xl text-ink uppercase tracking-tight">
                   {card.title}
                 </h3>
-                <p className="mt-2 text-sm sm:text-base text-2 font-normal leading-relaxed">
-                  {card.desc}
-                </p>
               </div>
+              <p className="sm:col-span-7 text-sm sm:text-base text-2 font-normal leading-relaxed">
+                {card.desc}
+              </p>
             </div>
           ))}
         </div>

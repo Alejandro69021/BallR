@@ -17,21 +17,24 @@ export default function ProblemStrip() {
           </p>
         </div>
 
-        {/* Three Cards Grid */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Editorial Ruled 3-Column Ledger (tanpa kartu kotak seragam) */}
+        <div className="mt-8 sm:mt-12 border-t-2 border-ink grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-line">
           {copy.cards.map((card, index) => (
             <div
               key={card.title}
-              className="bg-panel border-2 border-line rounded-panel p-6 flex flex-col justify-between hover:border-pitch/50 transition-colors shadow-xs"
+              className="py-6 md:py-7 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
             >
               <div>
-                <span className="font-display font-extrabold text-2xl sm:text-3xl text-pitch/30 select-none block mb-2" aria-hidden="true">
-                  0{index + 1}
-                </span>
+                <div className="flex items-center gap-2.5 mb-3" aria-hidden="true">
+                  <span className="font-mono text-sm font-bold text-pitch">
+                    0{index + 1}
+                  </span>
+                  <span className="w-6 h-0.5 bg-pitch/40" />
+                </div>
                 <h3 className="font-display font-bold text-xl sm:text-2xl text-ink uppercase tracking-tight">
                   {card.title}
                 </h3>
-                <p className="mt-2 text-sm sm:text-base text-2 font-normal leading-relaxed">
+                <p className="mt-2.5 text-sm sm:text-base text-2 font-normal leading-relaxed">
                   {card.desc}
                 </p>
               </div>

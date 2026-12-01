@@ -214,9 +214,9 @@ export default function HomePage({
           <span className="text-sm text-2">Fokus utama pembinaan atlet dan pelaporan resmi akademi</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div className="rounded-panel border border-line bg-panel grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-line">
           {/* 1. Rapor Pemain */}
-          <div className="p-5 rounded-panel border border-brand/30 bg-panel shadow-xs flex flex-col justify-between gap-4">
+          <div className="p-5 flex flex-col justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-2">Rapor Pemain</span>
@@ -246,13 +246,13 @@ export default function HomePage({
           </div>
 
           {/* 2. Laporan Laga A4 */}
-          <div className="p-5 rounded-panel border border-line bg-panel shadow-xs flex flex-col justify-between gap-4">
+          <div className="p-5 flex flex-col justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-2">Laporan Laga A4</span>
-                <Badge variant={finalMatchesCount > 0 ? 'brand' : 'neutral'} size="sm">
+                <span className="text-sm font-mono text-2">
                   {finalMatchesCount > 0 ? 'Siap cetak' : 'Belum ada'}
-                </Badge>
+                </span>
               </div>
               <div className="text-2xl font-bold tabular-nums text-1">
                 {finalMatchesCount} <span className="text-base font-normal text-2">laporan final</span>
@@ -283,11 +283,11 @@ export default function HomePage({
           </div>
 
           {/* 3. Skuad & Paspor Atlet */}
-          <div className="p-5 rounded-panel border border-line bg-panel shadow-xs flex flex-col justify-between gap-4">
+          <div className="p-5 flex flex-col justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-2">Skuad &amp; Paspor</span>
-                <Badge variant="neutral" size="sm">Aktif</Badge>
+                <span className="text-sm font-mono text-2">Direktori</span>
               </div>
               <div className="text-2xl font-bold tabular-nums text-1">
                 {totalPlayersCount} <span className="text-base font-normal text-2">atlet terdaftar</span>
@@ -559,13 +559,13 @@ export default function HomePage({
             </button>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="rounded-panel border border-line bg-panel divide-y divide-line">
             {recentMatches.map((m) => {
               const isDraft = m.status === 'draft';
               return (
                 <div
                   key={m.id}
-                  className="p-4 rounded-panel border border-line bg-panel flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-control transition-colors"
+                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-raised/40 transition-colors"
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2">

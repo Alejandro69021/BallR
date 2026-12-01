@@ -76,7 +76,9 @@ describe('Phase B10: Visual Review & Demo Data Consistency', () => {
 
     it('B1: demo match participants equal demo squad IDs (7 players)', async () => {
       const matches = await listMatches();
-      const finalMatch = matches.find((m) => m.status === 'final');
+      const finalMatch =
+        matches.find((m) => m.id === 'demo-match-contoh-01') ||
+        matches.find((m) => m.status === 'final');
       expect(finalMatch).toBeDefined();
 
       const participants = await listParticipants(finalMatch.id);

@@ -162,29 +162,29 @@ html {
   --mint: #D5E6DC;
   --mint-2: #BFD8CB;
 
-  --app-bg: #0B0F14;
-  --panel: #11161D;
-  --raised: #1A212B;
-  --line: #2C3643;
-  --control-border: #64748B;
-  --text-1: #E8ECF1;
-  --text-2: #9AA6B5;
-  --brand: #4FB286;
-  --warning: #C98A1B;
-  --danger: #E06D66;
-  --success: #4FB286;
-  --accent-soft: #1A382B;
-  --accent-ink: #7FE0B0;
-  --warn-bg: #38290B;
+  --app-bg: #09110D;
+  --panel: #0F1A15;
+  --raised: #16241E;
+  --line: #23362D;
+  --control-border: #607A6E;
+  --text-1: #E8F0EC;
+  --text-2: #9EB0A7;
+  --brand: #52BA8A;
+  --warning: #D4962A;
+  --danger: #E6766F;
+  --success: #52BA8A;
+  --accent-soft: #143326;
+  --accent-ink: #84E4B4;
+  --warn-bg: #36280B;
   --warn-ink: #F7D070;
-  --neutral-chip: #242D38;
+  --neutral-chip: #1E2E26;
   --series-1: #0072B2;
   --series-2: #E69F00;
   --series-3: #009E73;
   --series-4: #D55E00;
   --series-5: #CC79A7;
-  --pitch-bg: #0D1712;
-  --pitch-line: #26382D;
+  --pitch-bg: #0C1812;
+  --pitch-line: #243A2E;
 }
 
 @layer base {

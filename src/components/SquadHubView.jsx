@@ -332,9 +332,9 @@ export default function SquadHubView({
                 }
               />
 
-              {/* Roster Summary Strip */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div className="p-3 rounded-control border border-line bg-raised flex items-center justify-between">
+              {/* Roster Summary Strip (datar bergaris, tanpa kotak bertumpuk) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-line border-t border-line pt-4">
+                <div className="pb-3 sm:pb-0 sm:pr-4 flex items-center justify-between">
                   <div>
                     <p className="text-sm text-2">Total Atlet Terdaftar</p>
                     <p className="text-xl font-semibold tabular-nums text-1 mt-0.5">
@@ -344,13 +344,14 @@ export default function SquadHubView({
                   <Users className="w-5 h-5 text-2" strokeWidth={1.5} />
                 </div>
 
-                <div className="p-3 rounded-control border border-line bg-raised flex items-center justify-between">
+                <div className="pt-3 sm:pt-0 sm:pl-4 flex items-center justify-between">
                   <div>
                     <p className="text-sm text-2">Status Asesmen Bulanan</p>
-                    <div className="flex items-center gap-2 mt-1">
-                      <Badge variant="success">{publishedCount} Diterbitkan</Badge>
-                      <Badge variant="warning">{pendingCount} Draf</Badge>
-                    </div>
+                    <p className="text-sm tabular-nums text-1 font-medium mt-1">
+                      <span className="text-brand font-semibold">{publishedCount} diterbitkan</span>
+                      <span className="text-2 mx-2">·</span>
+                      <span className="text-warning font-semibold">{pendingCount} draf</span>
+                    </p>
                   </div>
                 </div>
               </div>

@@ -27,10 +27,11 @@ export default function Hero({ isDemoMode = false, onOpenAuthModal }) {
 
       {/* Main Hero Content */}
       <div data-testid="landing-container" className="relative z-10 max-w-[1160px] mx-auto w-full px-4 sm:px-6 pt-12 sm:pt-16 md:pt-20 pb-12 sm:pb-16 flex flex-col items-center text-center">
-        {/* Small Pill with Lime Border */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-bib/60 bg-pitch-2/70 text-bib text-sm font-medium mb-6">
-          <span className="w-2 h-2 rounded-full bg-bib" aria-hidden="true" />
+        {/* Editorial Dossier Eyebrow */}
+        <div className="inline-flex items-center gap-3 text-bib text-sm font-mono uppercase tracking-[0.14em] mb-5">
+          <span className="w-6 sm:w-8 h-0.5 bg-bib" aria-hidden="true" />
           <span>{copy.pill}</span>
+          <span className="w-6 sm:w-8 h-0.5 bg-bib" aria-hidden="true" />
         </div>
 
         {/* Single H1 with Barlow Condensed 800 & Tilted Lime "PASPOR" */}
