@@ -18,6 +18,9 @@ export default function SquadPlayerCard({
 
   const isCoach = userRole === 'coach' || userRole === 'admin';
   const isPublished = personal_info?.evaluation_status === 'ready';
+  const positionText = formatPositionLabel(personal_info?.position)
+    .replace(/\s*\([^)]*\)/g, '')
+    .trim();
 
   const getAttr = (key) => {
     const item = (radar_attributes || []).find((a) =>
@@ -62,14 +65,9 @@ export default function SquadPlayerCard({
             )}
           </div>
 
-          <div className="flex flex-col items-end gap-1.5">
-            <span className="px-2 py-0.5 rounded-control bg-raised border border-line text-sm font-medium text-2">
-              {formatPositionLabel(personal_info?.position)}
-            </span>
-            <Badge variant={isPublished ? 'success' : 'warning'}>
-              {isPublished ? 'Diterbitkan' : 'Draf'}
-            </Badge>
-          </div>
+          <Badge variant={isPublished ? 'success' : 'warning'}>
+            {isPublished ? 'Diterbitkan' : 'Draf'}
+          </Badge>
         </div>
 
         {/* Player Identity Information */}
@@ -82,29 +80,29 @@ export default function SquadPlayerCard({
           </h3>
 
           <div className="flex items-center gap-1.5 text-sm text-2">
-            <span className="truncate">{formatPositionLabel(personal_info?.position)}</span>
+            <span className="truncate">{positionText}</span>
             <span className="shrink-0">·</span>
             <span className="shrink-0 whitespace-nowrap">{personal_info?.age ? `${personal_info.age} thn` : 'Belum ada data'}</span>
           </div>
 
-          <div className="text-sm text-2 flex items-center justify-between pt-1">
-            <span>Kaki: <span className="text-1 font-medium">{formatPreferredFoot(personal_info?.preferred_foot)}</span></span>
+          <div className="text-sm text-2 flex items-center justify-between pt-0.5">
+            <span><span className="text-1 font-medium">{formatPreferredFoot(personal_info?.preferred_foot)}</span></span>
             <span>{personal_info?.height_cm ? `${personal_info.height_cm} cm` : 'Belum ada data'}</span>
           </div>
         </div>
 
-        {/* Mini Indicators */}
-        <div className="mt-3 p-2.5 rounded-control bg-raised border border-line space-y-1.5">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-2">Kecepatan (Pace)</span>
+        {/* Mini Indicators (daftar bergaris tipis, tanpa label ganda dalam tanda kurung) */}
+        <div className="mt-3 pt-2.5 border-t border-line divide-y divide-line/60">
+          <div className="py-1.5 first:pt-0 last:pb-0 flex items-center justify-between text-sm">
+            <span className="text-2">Kecepatan</span>
             <span className="tabular-nums text-1 font-semibold">{pace != null ? pace : 'Belum ada data'}</span>
           </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-2">Operan (Passing)</span>
+          <div className="py-1.5 first:pt-0 last:pb-0 flex items-center justify-between text-sm">
+            <span className="text-2">Operan</span>
             <span className="tabular-nums text-1 font-semibold">{passing != null ? passing : 'Belum ada data'}</span>
           </div>
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-2">Fisik (Physical)</span>
+          <div className="py-1.5 first:pt-0 last:pb-0 flex items-center justify-between text-sm">
+            <span className="text-2">Fisik</span>
             <span className="tabular-nums text-1 font-semibold">{physical != null ? physical : 'Belum ada data'}</span>
           </div>
         </div>

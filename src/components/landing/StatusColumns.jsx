@@ -9,50 +9,63 @@ export default function StatusColumns() {
       <div className="max-w-[1160px] mx-auto w-full px-4 sm:px-6">
         {/* Section Heading */}
         <div className="max-w-2xl mb-8 sm:mb-12">
+          <div className="flex items-center gap-3 mb-3">
+            <span className="w-8 h-0.5 bg-pitch" aria-hidden="true" />
+            <span className="font-mono text-sm uppercase tracking-[0.14em] text-pitch font-semibold">
+              Status Pengembangan
+            </span>
+          </div>
           <h2 className="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-ink leading-tight">
             {copy.heading}
           </h2>
         </div>
 
-        {/* 3 Status Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Editorial Ruled 3-Column Ledger */}
+        <div className="border-t-2 border-ink grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-line">
           {copy.columns.map((col, index) => {
             const isToday = index === 0;
             const isPreparing = index === 1;
 
-            const badgeClasses = isToday
-              ? 'bg-pitch text-chalk'
+            const accentBarClass = isToday
+              ? 'bg-pitch'
               : isPreparing
-              ? 'bg-warn-bg text-warn-ink border border-warn-ink/30'
-              : 'bg-raised text-2 border border-line';
+              ? 'bg-warning'
+              : 'bg-line';
+
+            const headingClass = isToday
+              ? 'text-pitch'
+              : isPreparing
+              ? 'text-warn-ink'
+              : 'text-2';
 
             return (
               <div
                 key={col.title}
-                className="bg-panel border-2 border-line rounded-panel p-6 flex flex-col justify-between shadow-xs"
+                className="py-6 md:py-7 md:px-6 first:md:pl-0 last:md:pr-0"
               >
-                <div>
-                  <div className="mb-4">
-                    <span className={`inline-block px-3 py-1 rounded-control text-sm font-semibold ${badgeClasses}`}>
-                      {col.badge}
-                    </span>
-                  </div>
-
-                  <ul className="space-y-3">
-                    {col.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm sm:text-base text-1 leading-snug">
-                        {isToday ? (
-                          <span className="w-2 h-2 rounded-full bg-pitch mt-1.5 shrink-0" aria-hidden="true" />
-                        ) : isPreparing ? (
-                          <span className="w-2 h-2 rounded-full bg-warning mt-1.5 shrink-0" aria-hidden="true" />
-                        ) : (
-                          <span className="w-2 h-2 rounded-full bg-line mt-1.5 shrink-0" aria-hidden="true" />
-                        )}
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="flex items-baseline justify-between gap-2 pb-3 mb-4 border-b border-line">
+                  <h3 className={`font-display font-bold text-lg sm:text-xl uppercase tracking-tight ${headingClass}`}>
+                    {col.badge}
+                  </h3>
+                  <span className="font-mono text-sm text-2 tabular-nums">
+                    {col.items.length} butir
+                  </span>
                 </div>
+
+                <ul className="divide-y divide-line/60">
+                  {col.items.map((item) => (
+                    <li
+                      key={item}
+                      className="py-2.5 first:pt-0 last:pb-0 flex items-start gap-3 text-sm sm:text-base text-1 leading-snug"
+                    >
+                      <span
+                        className={`w-3 h-0.5 mt-2.5 shrink-0 ${accentBarClass}`}
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             );
           })}

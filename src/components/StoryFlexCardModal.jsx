@@ -155,7 +155,7 @@ export default function StoryFlexCardModal({
         </div>
       }
     >
-      <div className="space-y-4">
+      <div className="space-y-2.5">
         {!loadingConsents && !canShare && (
           <div
             data-testid="consent-warning"

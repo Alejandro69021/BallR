@@ -172,33 +172,18 @@ export default function HomePage({
         kicker="Ikhtisar Pembinaan"
         title="Beranda"
         actions={
-          <>
-            <Button
-              variant="secondary"
-              size="sm"
-              icon={<Users className="w-4 h-4 text-brand" />}
-              onClick={() => navigate('/skuad')}
-              className="min-h-[44px]"
-            >
-              Direktori Skuad
-            </Button>
-            <Button
-              variant="brand"
-              size="sm"
-              icon={<ClipboardEdit className="w-4 h-4" />}
-              onClick={handleOpenEvaluation}
-              className="min-h-[44px]"
-              data-testid="primary-header-eval"
-            >
-              Evaluasi Rapor
-            </Button>
-          </>
+          <Button
+            variant="brand"
+            size="sm"
+            icon={<Plus className="w-4 h-4" />}
+            onClick={() => setIsCreateOpen(true)}
+            className="min-h-[44px]"
+            data-testid="primary-header-new-match"
+          >
+            Buat laga baru
+          </Button>
         }
       />
-
-      <p className="text-sm text-2 -mt-3">
-        Apa yang mau kamu kerjakan hari ini?
-      </p>
 
       {/* First-Run Welcome Tour Banner & CoachMark */}
       <WelcomeTour forceStart={startTour} />
@@ -209,10 +194,7 @@ export default function HomePage({
         data-testid="coaching-overview-panel"
         className="space-y-3"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-semibold text-1">Status Rapor &amp; Laporan Pembinaan</h2>
-          <span className="text-sm text-2">Fokus utama pembinaan atlet dan pelaporan resmi akademi</span>
-        </div>
+        <h2 className="text-base font-semibold text-1">Status Rapor &amp; Laporan Pembinaan</h2>
 
         <div className="rounded-panel border border-line bg-panel grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-line">
           {/* 1. Rapor Pemain */}

@@ -39,11 +39,14 @@ export default function SquadHubView({
 
   const positionFilters = [
     { id: 'ALL', label: 'Semua posisi' },
-    { id: 'GK', label: 'Kiper (GK)' },
-    { id: 'DEF', label: 'Bek (DEF)' },
-    { id: 'MID', label: 'Gelandang (MID)' },
-    { id: 'FWD', label: 'Penyerang (FWD)' }
+    { id: 'GK', label: 'Kiper' },
+    { id: 'DEF', label: 'Bek' },
+    { id: 'MID', label: 'Gelandang' },
+    { id: 'FWD', label: 'Penyerang' }
   ];
+
+  const cleanPositionLabel = (pos) =>
+    formatPositionLabel(pos).replace(/\s*\([^)]*\)/g, '').trim();
 
   const totalCount = players.length;
   const publishedCount = players.filter(
@@ -138,9 +141,9 @@ export default function SquadHubView({
     }
 
     return (
-      <div className="grid grid-cols-3 gap-x-2 gap-y-0.5 tabular-nums text-sm text-1 min-w-[130px] max-w-[170px]">
+      <div className="grid grid-cols-3 gap-x-1.5 gap-y-0.5 tabular-nums text-sm text-1">
         {parts.map((p) => (
-          <span key={p.code} className="inline-flex items-center gap-1 whitespace-nowrap">
+          <span key={p.code} className="inline-flex items-center gap-0.5 whitespace-nowrap">
             <span className="text-2 text-sm font-sans">{p.code}</span>
             <span className="font-semibold">{p.val ?? '-'}</span>
           </span>
@@ -149,7 +152,7 @@ export default function SquadHubView({
     );
   };
 
-  // Table columns definition
+  // Table columns definition (6 compact columns so desktop fits without horizontal scroll)
   const columns = [
     {
       key: 'jersey',
@@ -171,14 +174,14 @@ export default function SquadHubView({
         <button
           type="button"
           onClick={() => onViewPassport?.(row.player_id)}
-          className="text-left font-medium text-1 hover:text-brand hover:underline transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded min-w-[125px] max-w-[170px] whitespace-normal break-words cursor-pointer"
+          className="text-left font-medium text-1 hover:text-brand hover:underline transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded max-w-[165px] whitespace-normal break-words cursor-pointer"
         >
           <div className="font-semibold text-sm text-1 leading-snug truncate">
             {row.personal_info?.full_name || 'Atlet'}
           </div>
           {row.personal_info?.nickname && (
             <div className="text-sm text-2 leading-tight truncate">
-              "{row.personal_info.nickname}"
+              {row.personal_info.nickname}
             </div>
           )}
         </button>
@@ -189,42 +192,39 @@ export default function SquadHubView({
       header: 'Posisi',
       sortable: true,
       render: (_, row) => (
-        <span className="text-sm text-2 whitespace-nowrap">
-          {formatPositionLabel(row.personal_info?.position)}
+        <span className="text-sm text-2 leading-snug">
+          {cleanPositionLabel(row.personal_info?.position)}
         </span>
       )
     },
     {
       key: 'assessment_date',
-      header: 'Asesmen terakhir',
+      header: 'Status rapor',
       sortable: true,
       render: (_, row) => {
+        const status = row.personal_info?.evaluation_status;
         const period = row.ai_coach_evaluation?.period || row.fitness_benchmarks?.test_date;
-        return period ? (
-          <span className="tabular-nums text-sm text-1 whitespace-nowrap">{period}</span>
-        ) : (
-          <span className="text-sm text-2 italic whitespace-nowrap">Belum ada data</span>
+        const badge =
+          status === 'ready' ? (
+            <Badge variant="success">Diterbitkan</Badge>
+          ) : status === 'pending' ? (
+            <Badge variant="warning">Draf</Badge>
+          ) : (
+            <Badge variant="neutral">Belum ada</Badge>
+          );
+        return (
+          <div className="space-y-0.5">
+            <div>{badge}</div>
+            <div className="text-sm text-2 tabular-nums whitespace-nowrap">
+              {period || 'Belum ada data'}
+            </div>
+          </div>
         );
       }
     },
     {
-      key: 'status',
-      header: 'Status rapor',
-      align: 'center',
-      render: (_, row) => {
-        const status = row.personal_info?.evaluation_status;
-        if (status === 'ready') {
-          return <Badge variant="success">Diterbitkan</Badge>;
-        }
-        if (status === 'pending') {
-          return <Badge variant="warning">Draf</Badge>;
-        }
-        return <Badge variant="neutral">Belum ada</Badge>;
-      }
-    },
-    {
       key: 'indicators',
-      header: 'Indikator kunci (0-100)',
+      header: 'Indikator kunci',
       render: (_, row) => formatSixAttributes(row.radar_attributes)
     },
     {
@@ -232,14 +232,14 @@ export default function SquadHubView({
       header: 'Aksi',
       align: 'right',
       render: (_, row) => (
-        <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
+        <div className="inline-flex items-center gap-1 whitespace-nowrap">
           <Button
             type="button"
             variant="ghost"
             size="sm"
             onClick={() => onViewPassport?.(row.player_id)}
             icon={<Eye className="w-3.5 h-3.5" strokeWidth={1.5} />}
-            className="whitespace-nowrap"
+            className="whitespace-nowrap px-2"
           >
             Paspor
           </Button>
@@ -251,7 +251,7 @@ export default function SquadHubView({
               size="sm"
               onClick={() => onEvaluatePlayer?.(row.player_id)}
               icon={<Edit3 className="w-3.5 h-3.5" strokeWidth={1.5} />}
-              className="whitespace-nowrap"
+              className="whitespace-nowrap px-2"
             >
               Evaluasi
             </Button>
@@ -377,7 +377,7 @@ export default function SquadHubView({
                     onChange={(e) => setSortKey(e.target.value)}
                     className="text-sm min-h-[44px]"
                   >
-                    <option value="name">Nama (A-Z)</option>
+                    <option value="name">Nama A-Z</option>
                     <option value="jersey">Nomor Punggung</option>
                     <option value="position">Posisi</option>
                     <option value="assessment_date">Tanggal Asesmen</option>

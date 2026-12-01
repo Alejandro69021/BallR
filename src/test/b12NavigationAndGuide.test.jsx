@@ -362,7 +362,7 @@ describe('Phase B12: Simplified Navigation & In-App Guide', () => {
 
       // In demo mode, coach lands on Home (Beranda)
       expect(await screen.findByRole('heading', { name: /Beranda/i })).toBeInTheDocument();
-      expect(screen.getByText(/Apa yang mau kamu kerjakan hari ini\?/i)).toBeInTheDocument();
+      expect(screen.getByTestId('coaching-overview-panel')).toBeInTheDocument();
     });
 
     it('redirects "/pencatatan" to "/laga"', async () => {

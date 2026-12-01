@@ -156,7 +156,8 @@ describe('Task UX-2: Coach Home ("Beranda") and UX Components', () => {
 
       // Header
       expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeInTheDocument();
-      expect(screen.getByText('Apa yang mau kamu kerjakan hari ini?')).toBeInTheDocument();
+      expect(screen.queryByText('Apa yang mau kamu kerjakan hari ini?')).not.toBeInTheDocument();
+      expect(screen.queryByText('Fokus utama pembinaan atlet dan pelaporan resmi akademi')).not.toBeInTheDocument();
 
       // Primary coaching overview panel
       const overview = screen.getByTestId('coaching-overview-panel');
@@ -242,7 +243,7 @@ describe('Task UX-2: Coach Home ("Beranda") and UX Components', () => {
       expect(screen.getByText('Laporan laga yang bisa dicetak, dan kartu perkembangan pemain bila wali sudah setuju.')).toBeInTheDocument();
     });
 
-    it('renders primary "Evaluasi Rapor" and secondary "Direktori Skuad" buttons in page header', async () => {
+    it('renders single streamlined primary "Buat laga baru" CTA in page header without duplicating overview CTAs', async () => {
       const mockMatches = [
         { id: 'm1', opponent_name: 'Lawan A', status: 'draft' }
       ];
@@ -251,8 +252,8 @@ describe('Task UX-2: Coach Home ("Beranda") and UX Components', () => {
 
       renderWithProviders(<HomePage userRole="coach" />);
 
-      expect(await screen.findByRole('button', { name: /Evaluasi Rapor/i })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Direktori Skuad/i })).toBeInTheDocument();
+      expect(await screen.findByTestId('primary-header-new-match')).toBeInTheDocument();
+      expect(screen.queryByTestId('primary-header-eval')).not.toBeInTheDocument();
     });
 
     it('renders up to 3 recent matches in "Laga terakhir" list with correct status chips', async () => {
@@ -315,7 +316,7 @@ describe('Task UX-2: Coach Home ("Beranda") and UX Components', () => {
 
       // In demo mode, coach lands on Beranda
       expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeInTheDocument();
-      expect(screen.getByText('Apa yang mau kamu kerjakan hari ini?')).toBeInTheDocument();
+      expect(screen.getByTestId('coaching-overview-panel')).toBeInTheDocument();
     });
   });
 });
