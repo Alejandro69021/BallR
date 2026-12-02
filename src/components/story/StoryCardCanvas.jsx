@@ -46,7 +46,9 @@ export default function StoryCardCanvas({
   const academy = personalInfo.academy || {};
 
   const nameDisplay = formatPlayerName(personalInfo.full_name, isPrivate);
-  const positionDisplay = formatPositionLabel(personalInfo.position);
+  const positionDisplay = formatPositionLabel(personalInfo.position)
+    .replace(/\s*\([^)]*\)/g, '')
+    .trim();
   const preferredFootDisplay = formatPreferredFoot(personalInfo.preferred_foot);
   const ageGroupDisplay =
     personalInfo.age_group ||
@@ -65,9 +67,9 @@ export default function StoryCardCanvas({
     fitness.shuttle_run_sec != null ? `${fitness.shuttle_run_sec} s` : 'Belum ada data';
   const fitnessDate = fitness.test_date || 'Belum ada data';
 
-  const coachNote = formatCoachNote(evaluation.narrative || 'Belum ada data');
+  const coachNote = formatCoachNote(evaluation.narrative || 'Belum ada data', 160);
   const coachDisplay = evaluation.period
-    ? `${evaluation.period} • ${evaluation.coach_name || 'Pelatih'}`
+    ? `${evaluation.period} · ${evaluation.coach_name || 'Pelatih'}`
     : 'Belum ada data';
 
   const isPublished =
@@ -79,127 +81,132 @@ export default function StoryCardCanvas({
       <div
         ref={cardRef}
         data-testid="progress-card-canvas"
-        className="relative w-full max-w-[360px] rounded-panel overflow-hidden bg-pitch text-chalk font-sans select-none shadow-lg border border-mint/25"
+        className="relative w-full max-w-[380px] rounded-panel overflow-hidden bg-pitch text-chalk font-sans select-none shadow-lg border-2 border-ink"
       >
-        {/* Subtle Football Pitch Line Watermark (Editorial, Zero Neon) */}
+        {/* Top Editorial Bib Accent Bar */}
+        <div className="h-1.5 w-full bg-bib" aria-hidden="true" />
+
+        {/* Subtle Football Pitch Line Watermark */}
         <svg
           aria-hidden="true"
-          viewBox="0 0 360 540"
+          viewBox="0 0 380 460"
           className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.06] text-chalk"
         >
-          <rect x="18" y="18" width="324" height="504" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          <line x1="18" y1="270" x2="342" y2="270" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="180" cy="270" r="54" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <rect x="86" y="18" width="188" height="72" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <rect x="86" y="450" width="188" height="72" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <rect x="16" y="16" width="348" height="428" fill="none" stroke="currentColor" strokeWidth="1.5" />
+          <line x1="16" y1="230" x2="364" y2="230" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="190" cy="230" r="48" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <rect x="96" y="16" width="188" height="60" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <rect x="96" y="384" width="188" height="60" fill="none" stroke="currentColor" strokeWidth="1.2" />
         </svg>
 
-        <div className="relative z-10 p-3.5 space-y-2.5">
-          {/* Top Bar: Strava-style Matchday Header */}
-          <div className="flex items-start justify-between gap-2 pb-2 border-b border-white/15">
-            <div className="min-w-0">
-              <div className="text-sm uppercase tracking-[0.16em] text-emerald-300 font-semibold">
-                Kartu Perkembangan
+        <div className="relative z-10 p-4 space-y-3">
+          {/* Header: Matchday Identity + Bib Jersey Tile */}
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex items-center gap-2">
+                <span className="w-4 h-0.5 bg-bib shrink-0" aria-hidden="true" />
+                <span className="font-mono text-sm uppercase tracking-[0.14em] text-bib font-semibold">
+                  Kartu Perkembangan
+                </span>
               </div>
-              <div className="text-sm font-semibold text-white/95 truncate mt-0.5">
+              <div className="text-sm font-medium text-mint truncate">
                 {academyDisplay}
               </div>
             </div>
-            <div className="shrink-0 px-2 py-0.5 rounded-control bg-white/10 border border-white/20 font-display text-base font-bold leading-none tracking-tight text-emerald-300 tabular-nums">
+            <div className="shrink-0 px-2.5 py-1.5 rounded-control bg-bib text-ink font-display text-2xl font-extrabold leading-none tracking-tight tabular-nums">
               {personalInfo.jersey_number != null ? `#${personalInfo.jersey_number}` : ageGroupDisplay}
             </div>
           </div>
 
-          {/* Athlete Hero Identity */}
-          <div className="space-y-1">
-            <div className="font-display text-xl font-bold tracking-tight text-white leading-tight uppercase">
+          {/* Athlete Hero Name & Flat Metadata Line */}
+          <div className="pb-3 border-b border-mint/20 space-y-1">
+            <div className="font-display text-2xl font-extrabold tracking-tight text-chalk leading-none uppercase">
               {nameDisplay}
             </div>
-            <div className="flex flex-wrap items-center gap-1.5 text-sm">
-              <span className="px-2 py-0.5 rounded-control bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 font-semibold">
-                {positionDisplay}
-              </span>
-              <span className="px-2 py-0.5 rounded-control bg-white/10 text-white/85 font-medium">
-                {ageGroupDisplay}
-              </span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-mint font-medium">
+              <span>{positionDisplay}</span>
+              <span className="text-bib/70" aria-hidden="true">·</span>
+              <span>{ageGroupDisplay}</span>
               {preferredFootDisplay && preferredFootDisplay !== 'Belum ada data' && (
-                <span className="px-2 py-0.5 rounded-control bg-white/10 text-white/85 font-medium">
-                  {preferredFootDisplay}
-                </span>
+                <>
+                  <span className="text-bib/70" aria-hidden="true">·</span>
+                  <span>{preferredFootDisplay}</span>
+                </>
               )}
             </div>
           </div>
 
-          {/* Strava-Style Big Stat Grid: Antropometri */}
-          <div className="p-2.5 rounded-control bg-white/[0.06] border border-white/10 space-y-1.5">
-            <div className="text-sm font-semibold text-emerald-300 uppercase tracking-[0.14em]">
-              Antropometri
-            </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              <div>
-                <span className="text-sm text-white/65 block">Tinggi Badan</span>
-                <span className="font-display text-lg font-bold text-white tabular-nums">{heightDisplay}</span>
+          {/* Unified Metrics Ledger: Antropometri + Kebugaran Fisik */}
+          <div className="pb-3 border-b border-mint/20 space-y-2.5">
+            <div className="grid grid-cols-2 divide-x divide-mint/20">
+              <div className="pr-3">
+                <span className="text-sm text-mint/75 block">Tinggi Badan</span>
+                <span className="font-display text-2xl font-extrabold text-chalk tabular-nums leading-tight">
+                  {heightDisplay}
+                </span>
               </div>
-              <div>
-                <span className="text-sm text-white/65 block">Berat Badan</span>
-                <span className="font-display text-lg font-bold text-white tabular-nums">{weightDisplay}</span>
+              <div className="pl-3">
+                <span className="text-sm text-mint/75 block">Berat Badan</span>
+                <span className="font-display text-2xl font-extrabold text-chalk tabular-nums leading-tight">
+                  {weightDisplay}
+                </span>
               </div>
             </div>
-            <div className="text-sm text-white/55 pt-1 border-t border-white/10">
-              Sumber: Pengukuran Staf Akademi
+
+            <div className="pt-2.5 border-t border-mint/15 grid grid-cols-3 divide-x divide-mint/20">
+              <div className="pr-2">
+                <span className="text-sm text-mint/75 block">Lompatan</span>
+                <span className="font-display text-lg font-bold text-bib tabular-nums leading-tight">
+                  {jumpDisplay}
+                </span>
+              </div>
+              <div className="px-2">
+                <span className="text-sm text-mint/75 block">Sprint 20m</span>
+                <span className="font-display text-lg font-bold text-bib tabular-nums leading-tight">
+                  {sprintDisplay}
+                </span>
+              </div>
+              <div className="pl-2">
+                <span className="text-sm text-mint/75 block">Kelincahan</span>
+                <span className="font-display text-lg font-bold text-bib tabular-nums leading-tight">
+                  {shuttleDisplay}
+                </span>
+              </div>
+            </div>
+
+            <div className="text-sm text-mint/70 tabular-nums">
+              Tes fisik · {fitnessDate}
             </div>
           </div>
 
-          {/* Strava-Style Big Stat Grid: Kebugaran Fisik */}
-          <div className="p-2.5 rounded-control bg-white/[0.06] border border-white/10 space-y-1.5">
-            <div className="text-sm font-semibold text-emerald-300 uppercase tracking-[0.14em]">
-              Kebugaran Fisik
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div>
-                <span className="text-sm text-white/65 block">Lompatan</span>
-                <span className="font-display text-base font-bold text-white tabular-nums">{jumpDisplay}</span>
-              </div>
-              <div>
-                <span className="text-sm text-white/65 block">Sprint 20m</span>
-                <span className="font-display text-base font-bold text-white tabular-nums">{sprintDisplay}</span>
-              </div>
-              <div>
-                <span className="text-sm text-white/65 block">Kelincahan</span>
-                <span className="font-display text-base font-bold text-white tabular-nums">{shuttleDisplay}</span>
-              </div>
-            </div>
-            <div className="text-sm text-white/55 pt-1 border-t border-white/10">
-              Tanggal: {fitnessDate} • Sumber: Tes Fisik Berkala
-            </div>
-          </div>
-
-          {/* Catatan Evaluasi Pelatih */}
-          <div className="p-2.5 rounded-control bg-black/25 border-l-2 border-emerald-400 space-y-1.5">
-            <div className="text-sm font-semibold text-emerald-300 uppercase tracking-[0.14em]">
+          {/* Catatan Evaluasi Pelatih (Editorial Quote Accent) */}
+          <div className="border-l-2 border-bib pl-3 py-0.5 space-y-1">
+            <div className="font-mono text-sm font-semibold text-bib uppercase tracking-[0.12em]">
               Evaluasi Pelatih
             </div>
-            <p className="text-sm text-white/90 italic leading-snug">
+            <p className="text-sm text-chalk/95 italic leading-snug line-clamp-3">
               "{coachNote}"
             </p>
-            <div className="text-sm text-white/55 pt-1 border-t border-white/10">
-              Periode: {coachDisplay} • Sumber: Catatan Resmi Pelatih
+            <div className="text-sm text-mint/70">
+              {coachDisplay}
             </div>
           </div>
 
-          {/* Footer - derived factual line */}
-          <div className="pt-2 border-t border-white/15 space-y-0.5 text-sm text-white/70">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-white">Paspor Atlet ProspekBola</span>
-              <span>
-                {isPublished
-                  ? `Asesmen diterbitkan${evaluation.period ? ` ${evaluation.period}` : ''}`
-                  : 'Asesmen belum diterbitkan'}
-              </span>
+          {/* Footer: Brand + Single Official Source Line */}
+          <div className="pt-2.5 border-t border-mint/20 flex items-end justify-between gap-2 text-sm">
+            <div className="min-w-0">
+              <div className="font-display font-bold uppercase tracking-wide text-chalk">
+                Paspor Atlet ProspekBola
+              </div>
+              <div className="text-sm text-mint/70">
+                Sumber: catatan akademi
+              </div>
             </div>
-            <div className="text-sm text-white/50 text-right">
-              Sumber: catatan akademi
-            </div>
+            <span className="text-sm text-mint/85 text-right shrink-0">
+              {isPublished
+                ? `Asesmen diterbitkan${evaluation.period ? ` ${evaluation.period}` : ''}`
+                : 'Asesmen belum diterbitkan'}
+            </span>
           </div>
         </div>
       </div>

@@ -453,7 +453,7 @@ describe('4. Card Content Honest Metrics', () => {
     expect(content).not.toMatch(/\bRekor\b/i);
 
     expect(screen.getByText('Dimas Arya Pratama')).toBeInTheDocument();
-    expect(screen.getByText(/Gelandang serang \(CAM\)|Attacking Midfielder \(CAM\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Gelandang serang/i)).toBeInTheDocument();
     expect(screen.getByText('158 cm')).toBeInTheDocument();
     expect(screen.getByText('44.5 cm')).toBeInTheDocument();
     expect(screen.getByText('3.42 s')).toBeInTheDocument();
