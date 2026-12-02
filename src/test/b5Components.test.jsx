@@ -161,12 +161,12 @@ describe('B5: Squad & Passport Migration Tests', () => {
       fireEvent.click(posHeader);
 
       rows = screen.getAllByRole('row').slice(1);
-      expect(rows[0]).toHaveTextContent('Bek Kanan (RB)');
-      expect(rows[1]).toHaveTextContent('Gelandang Serang (CAM)');
-      expect(rows[2]).toHaveTextContent('Penyerang Sayap (RW)');
+      expect(rows[0]).toHaveTextContent('Bek Kanan');
+      expect(rows[1]).toHaveTextContent('Gelandang Serang');
+      expect(rows[2]).toHaveTextContent('Penyerang Sayap');
 
-      // Sort by Assessment Date via header click
-      const dateHeader = screen.getByRole('button', { name: /Asesmen terakhir/i });
+      // Sort by Assessment Date via header click (merged into Status rapor column)
+      const dateHeader = screen.getByRole('button', { name: /Status rapor/i });
       fireEvent.click(dateHeader);
 
       rows = screen.getAllByRole('row').slice(1);
