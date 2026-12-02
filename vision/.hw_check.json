@@ -1,0 +1,6 @@
+{
+  "cpu_count": 8,
+  "nvidia_smi": null,
+  "cv2_ver": "5.0.0",
+  "cv2_dnn": true
+}
