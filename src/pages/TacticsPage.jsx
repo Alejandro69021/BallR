@@ -546,12 +546,12 @@ export default function TacticsPage({ userRole = 'public', onToast, onOpenAuthMo
           {/* Pitch Dimensions with Mandatory Helper Text */}
           <div className="space-y-1">
             <div className="text-sm font-medium text-1">
-              Dimensi lapangan (meter)
+              Dimensi lapangan dalam meter
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label htmlFor="create-length" className="text-sm text-2 block mb-1">
-                  Panjang (m)
+                  Panjang, meter
                 </label>
                 <input
                   id="create-length"
@@ -566,7 +566,7 @@ export default function TacticsPage({ userRole = 'public', onToast, onOpenAuthMo
 
               <div>
                 <label htmlFor="create-width" className="text-sm text-2 block mb-1">
-                  Lebar (m)
+                  Lebar, meter
                 </label>
                 <input
                   id="create-width"
@@ -580,14 +580,14 @@ export default function TacticsPage({ userRole = 'public', onToast, onOpenAuthMo
               </div>
             </div>
             <p className="text-sm text-2 italic pt-1">
-              Ukuran awal hanya contoh; isi sesuai lapangan sebenarnya (meter).
+              Ukuran awal hanya contoh; isi sesuai lapangan sebenarnya dalam meter.
             </p>
           </div>
 
           {/* Description & Coaching Points */}
           <div className="space-y-1">
             <label htmlFor="create-desc" className="text-sm font-medium text-1">
-              Deskripsi skema (opsional)
+              Deskripsi skema, opsional
             </label>
             <textarea
               id="create-desc"
@@ -601,7 +601,7 @@ export default function TacticsPage({ userRole = 'public', onToast, onOpenAuthMo
 
           <div className="space-y-1">
             <label htmlFor="create-coaching" className="text-sm font-medium text-1">
-              Poin pembinaan / Coaching points (opsional)
+              Poin pembinaan, opsional
             </label>
             <textarea
               id="create-coaching"

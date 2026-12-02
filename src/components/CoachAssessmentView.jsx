@@ -6,6 +6,7 @@ import NarrativeNotesForm from './assessment/NarrativeNotesForm';
 import Button from './ui/Button';
 import Badge from './ui/Badge';
 import { JerseyTile } from './brand';
+import { formatPositionLabel } from '../lib/displayLabels';
 
 export default function CoachAssessmentView({
   players = [],
@@ -293,7 +294,7 @@ export default function CoachAssessmentView({
                       {p.personal_info.nickname || p.personal_info.full_name}
                     </div>
                     <div className="text-sm text-2">
-                      {p.personal_info.position}
+                      {formatPositionLabel(p.personal_info.position).replace(/\s*\([^)]*\)/g, '').trim()}
                     </div>
                   </div>
                 </button>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { RotateCcw, Minus, Plus } from 'lucide-react';
 import Button from '../ui/Button';
+import { formatPositionLabel } from '../../lib/displayLabels';
 
 const ATTRIBUTE_LABELS = {
   speed: 'Kecepatan',
@@ -71,7 +72,7 @@ export default function AttributeEditor({
               {activePlayer.personal_info.full_name}
             </h3>
             <p className="text-sm text-2">
-              #{activePlayer.personal_info.jersey_number} · {String(activePlayer.personal_info.position || '').replace(/\s*\([^)]*\)/g, '').trim()}
+              #{activePlayer.personal_info.jersey_number} · {formatPositionLabel(activePlayer.personal_info.position).replace(/\s*\([^)]*\)/g, '').trim()}
             </p>
           </div>
         </div>

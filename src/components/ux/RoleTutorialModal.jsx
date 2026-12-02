@@ -36,15 +36,15 @@ const STEPS_BY_ROLE = {
     steps: [
       {
         heading: '1. Navigasi Cepat di Sidebar Kiri',
-        body: 'Seluruh menu utama pelatih (Beranda, Skuad, Laga, Taktik, Evaluasi) berada di sisi kiri layar agar mudah dijangkau. Klik logo ProspekBola di pojok kiri atas kapan saja untuk kembali ke Halaman Depan.'
+        body: 'Seluruh menu utama pelatih seperti Beranda, Skuad, Laga, Taktik, dan Evaluasi berada di sisi kiri layar agar mudah dijangkau. Klik logo ProspekBola di pojok kiri atas kapan saja untuk kembali ke Halaman Depan.'
       },
       {
         heading: '2. Mencatat Laga & Memutar Video YouTube',
-        body: 'Buka menu Laga, pilih pertandingan, lalu klik Catat kejadian. Putar video YouTube Live atau video lokal, pilih Tim Kita atau Lawan, ketuk posisi pada gambar lapangan, lalu tekan tombol aksi (Umpan, Tembakan, Tekel, dan lainnya). Panel Analisis Live di bawah langsung menghitung statistik otomatis.'
+        body: 'Buka menu Laga, pilih pertandingan, lalu klik Catat kejadian. Putar video YouTube Live atau video lokal, pilih Tim Kita atau Lawan, ketuk posisi pada gambar lapangan, lalu tekan tombol aksi seperti Umpan, Tembakan, atau Tekel. Panel Analisis Live di bawah langsung menghitung statistik otomatis.'
       },
       {
         heading: '3. Membaca Analisis Taktis & Replay 3D',
-        body: 'Buka Detail Laga lalu pilih tab Analisis Taktis. Semua metrik berbasis literatur (Dominasi Sepertiga Akhir, Tinggi Blok Bertahan, 5 Koridor, Zona Tembakan, Momentum 15 Menit) serta Replay Visual 3D Perspektif otomatis tersusun dari catatan Anda. Anda juga dapat mengimpor berkas JSON hasil tracking eksternal.'
+        body: 'Buka Detail Laga lalu pilih tab Analisis Taktis. Semua metrik berbasis literatur seperti Dominasi Sepertiga Akhir, Tinggi Blok Bertahan, 5 Koridor, Zona Tembakan, dan Momentum 15 Menit beserta Replay Visual 3D Perspektif tersusun langsung dari catatan Anda.'
       },
       {
         heading: '4. Papan Taktik 3D & Laporan Cetak A4',
@@ -62,7 +62,7 @@ const STEPS_BY_ROLE = {
       },
       {
         heading: '2. Grafik Pertumbuhan & Kontrol Privasi',
-        body: 'Buka menu Pertumbuhan di sidebar kiri untuk memantau kurva tinggi dan berat badan anak. Anda memegang kendali penuh untuk memberi atau mencabut izin visibilitas data anak kapan saja.'
+        body: 'Buka menu Pertumbuhan di sidebar kiri untuk memantau kurva tinggi dan berat badan anak. Di sana Anda dapat meninjau status persetujuan data serta mencabut izin visibilitas anak kapan saja.'
       },
       {
         heading: '3. Kartu Perkembangan Siap Bagikan',

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { PitchLines } from '../brand';
 import { landingCopy } from './landingCopy';
 
@@ -82,9 +82,12 @@ export default function TrialCta({ isDemoMode = false, onOpenAuthModal }) {
                   <span className="font-mono text-sm ml-1">{contactEmail}</span>
                 </a>
               ) : (
-                <span className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-6 py-3 rounded-control bg-pitch-2 text-mint-2 font-medium text-sm border border-mint/15">
-                  {copy.contactFallback}
-                </span>
+                <Link
+                  to="/bantuan"
+                  className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-6 py-3 rounded-control bg-pitch-2 text-chalk border border-mint/25 hover:border-mint/60 transition-colors font-medium text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mint select-none"
+                >
+                  Lihat panduan singkat
+                </Link>
               )}
             </div>
           </div>

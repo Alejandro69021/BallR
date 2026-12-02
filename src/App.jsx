@@ -172,11 +172,11 @@ function MainApp() {
       document.documentElement.setAttribute('data-surface', surface);
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute('content', surface === 'dark' ? 'rgb(11, 15, 20)' : 'rgb(245, 246, 242)');
+        metaTheme.setAttribute('content', surface === 'dark' ? 'rgb(9, 17, 13)' : 'rgb(236, 238, 231)');
       }
       const metaBg = document.querySelector('meta[name="background-color"]');
       if (metaBg) {
-        metaBg.setAttribute('content', surface === 'dark' ? 'rgb(11, 15, 20)' : 'rgb(245, 246, 242)');
+        metaBg.setAttribute('content', surface === 'dark' ? 'rgb(9, 17, 13)' : 'rgb(236, 238, 231)');
       }
     }
   }, [surface]);

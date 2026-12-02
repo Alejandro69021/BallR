@@ -119,7 +119,7 @@ export default function ConsentManagerModal({
     {
       key: 'share_with_scouts',
       id: 'consent-purpose-share-scouts',
-      title: '2. Berbagi ke pemandu bakat (scouts)',
+      title: '2. Berbagi ke pemandu bakat',
       description: 'Pemberian akses data ke jejaring pemandu bakat terverifikasi.'
     },
     {
@@ -135,19 +135,17 @@ export default function ConsentManagerModal({
       isOpen={isOpen}
       onClose={onClose}
       title="Tata kelola data pribadi anak"
-      description="Persetujuan orang tua/wali (UU PDP No. 27/2022 Pasal 25)"
+      description="Persetujuan orang tua dan wali sesuai UU PDP No. 27 Tahun 2022"
       className="max-w-md"
       footer={
         <div className="w-full text-sm text-2 flex flex-wrap items-center justify-between gap-2">
           <span>UU PDP No. 27/2022 Pasal 25</span>
           <a
-            href="docs/CONSENT_DRAFT.md"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/privasi"
             className="text-2 hover:text-1 underline flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
             <FileText className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-            <span>Lihat draf perjanjian</span>
+            <span>Lihat kebijakan privasi</span>
           </a>
         </div>
       }
@@ -160,7 +158,7 @@ export default function ConsentManagerModal({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-2">Tingkat visibilitas:</span>
           <span className="text-1 px-2 py-0.5 rounded-control bg-panel border border-control text-sm font-medium">
-            {isRevoked ? 'private (privat)' : (player?.visibility_tier || 'private')}
+            {isRevoked ? 'Privat' : (player?.visibility_tier || 'Privat')}
           </span>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">

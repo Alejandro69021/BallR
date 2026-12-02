@@ -64,24 +64,26 @@ export default function LandingHeader({
 
         {/* Action Buttons (Always visible, nowrap, min-h 44px) */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-          {isSignedIn ? (
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => navigate('/beranda')}
-              className="min-h-[44px] min-w-[44px] font-medium px-2 sm:px-3.5"
-            >
-              {copy.cta.openApp}
-            </Button>
-          ) : (
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => onOpenAuthModal?.('home')}
-              className="min-h-[44px] min-w-[44px] font-medium px-2 sm:px-3.5"
-            >
-              {copy.cta.signIn}
-            </Button>
+          {!demoModeActive && (
+            isSignedIn ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => navigate('/beranda')}
+                className="min-h-[44px] min-w-[44px] font-medium px-2 sm:px-3.5"
+              >
+                {copy.cta.openApp}
+              </Button>
+            ) : (
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => onOpenAuthModal?.('home')}
+                className="min-h-[44px] min-w-[44px] font-medium px-2 sm:px-3.5"
+              >
+                {copy.cta.signIn}
+              </Button>
+            )
           )}
 
           {demoModeActive ? (
